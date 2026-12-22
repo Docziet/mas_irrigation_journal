@@ -1,0 +1,187 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      3.3515,
+      6.6018
+    ]
+  },
+  "generated_utc": "2026-12-22T08:35:43.345978+00:00",
+  "soilgrids_status": "no_coverage_confirmed",
+  "properties": {
+    "site": "Ikeja_Lagos",
+    "latitude": 6.6018,
+    "longitude": 3.3515,
+    "layers": [
+      {
+        "name": "bdod",
+        "source": "OpenLandMap_v02",
+        "asset_id": "OpenLandMap/SOL/SOL_BULKDENS-FINEEARTH_USDA-4A1H_M/v02",
+        "band": "b0",
+        "target_units": "kg/dm3",
+        "native_depth": "0cm",
+        "depth_comparable_to_0_5cm": false,
+        "documentation_discrepancy_flag": true,
+        "values": {
+          "point_value": 1.4,
+          "area_mean": 1.3671,
+          "area_median": 1.37,
+          "area_stddev": 0.0503,
+          "valid_pixel_count": 233,
+          "total_pixel_count": 198,
+          "valid_fraction": 1.1768,
+          "sampling_radius_m": 2000,
+          "fallback_used": true,
+          "representative_value": 1.3671,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "clay",
+        "source": "OpenLandMap_v02",
+        "asset_id": "OpenLandMap/SOL/SOL_CLAY-WFRACTION_USDA-3A1A1A_M/v02",
+        "band": "b0",
+        "target_units": "%",
+        "native_depth": "0cm",
+        "depth_comparable_to_0_5cm": false,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": 23.0,
+          "area_mean": 26.4805,
+          "area_median": 26.0,
+          "area_stddev": 2.5683,
+          "valid_pixel_count": 233,
+          "total_pixel_count": 198,
+          "valid_fraction": 1.1768,
+          "sampling_radius_m": 2000,
+          "fallback_used": true,
+          "representative_value": 26.4805,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "sand",
+        "source": "OpenLandMap_v02",
+        "asset_id": "OpenLandMap/SOL/SOL_SAND-WFRACTION_USDA-3A1A1A_M/v02",
+        "band": "b0",
+        "target_units": "%",
+        "native_depth": "0cm",
+        "depth_comparable_to_0_5cm": false,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": 57.0,
+          "area_mean": 52.7353,
+          "area_median": 52.0,
+          "area_stddev": 2.8919,
+          "valid_pixel_count": 233,
+          "total_pixel_count": 198,
+          "valid_fraction": 1.1768,
+          "sampling_radius_m": 2000,
+          "fallback_used": true,
+          "representative_value": 52.7353,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "silt",
+        "source": "OpenLandMap_derived",
+        "asset_id": "derived(100 - sand - clay)",
+        "band": "derived",
+        "target_units": "%",
+        "native_depth": "0cm",
+        "depth_comparable_to_0_5cm": false,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 20.7842,
+          "area_median": null,
+          "area_stddev": null,
+          "valid_pixel_count": 233,
+          "total_pixel_count": 198,
+          "valid_fraction": null,
+          "sampling_radius_m": 2000,
+          "fallback_used": true,
+          "representative_value": 20.7842,
+          "representative_source": "derived_area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "nitrogen",
+        "source": "iSDAsoil_v1",
+        "asset_id": "ISDASOIL/Africa/v1/nitrogen_total",
+        "band": "mean_0_20",
+        "target_units": "g/kg",
+        "native_depth": "0-20cm",
+        "depth_comparable_to_0_5cm": false,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": 1.5857,
+          "area_mean": 1.523,
+          "area_median": 1.5345,
+          "area_stddev": null,
+          "valid_pixel_count": 14164,
+          "total_pixel_count": 13921,
+          "valid_fraction": 1.0175,
+          "sampling_radius_m": 2000,
+          "fallback_used": true,
+          "representative_value": 1.523,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "phh2o",
+        "source": "OpenLandMap_v02",
+        "asset_id": "OpenLandMap/SOL/SOL_PH-H2O_USDA-4C1A2A_M/v02",
+        "band": "b0",
+        "target_units": "pH",
+        "native_depth": "0cm",
+        "depth_comparable_to_0_5cm": false,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": 6.1,
+          "area_mean": 6.3409,
+          "area_median": 6.4,
+          "area_stddev": 0.232,
+          "valid_pixel_count": 233,
+          "total_pixel_count": 198,
+          "valid_fraction": 1.1768,
+          "sampling_radius_m": 2000,
+          "fallback_used": true,
+          "representative_value": 6.3409,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "soc",
+        "source": "OpenLandMap_v02",
+        "asset_id": "OpenLandMap/SOL/SOL_ORGANIC-CARBON_USDA-6A1C_M/v02",
+        "band": "b0",
+        "target_units": "g/kg",
+        "native_depth": "0cm",
+        "depth_comparable_to_0_5cm": false,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": 1.0,
+          "area_mean": 0.5468,
+          "area_median": 0.4,
+          "area_stddev": 0.4439,
+          "valid_pixel_count": 233,
+          "total_pixel_count": 198,
+          "valid_fraction": 1.1768,
+          "sampling_radius_m": 2000,
+          "fallback_used": true,
+          "representative_value": 0.5468,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      }
+    ]
+  }
+}

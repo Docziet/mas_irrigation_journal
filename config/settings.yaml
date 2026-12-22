@@ -1,0 +1,75 @@
+ee_project: "ivory-period-460122-n5"
+
+sampling:
+  primary_radius_m: 2000
+  fallback_radius_m: 5000
+  min_valid_pixels: 5
+  crs: "EPSG:4326"
+  scale_soilgrids_m: 250
+  scale_openlandmap_m: 250
+  scale_isda_m: 30
+  depth_label: "0-5cm"
+
+# Verified (latitude, longitude) coordinates for all 6 SW Nigeria sites
+sites:
+  Akure_Ondo:
+    lat: 7.2526
+    lon: 5.2100
+  Ibadan_Oyo:
+    lat: 7.3775
+    lon: 3.9470
+  Abeokuta_Ogun:
+    lat: 7.1475
+    lon: 3.3619
+  Osogbo_Osun:
+    lat: 7.7719
+    lon: 4.5567
+  Ado-Ekiti_Ekiti:
+    lat: 7.6211
+    lon: 5.2216
+  Ikeja_Lagos:
+    lat: 6.6018
+    lon: 3.3515
+
+# Property metadata: SoilGrids units, divide factor, and physical sanity bounds
+properties:
+  bdod:
+    target_units: "kg/dm3"
+    sg_divide_factor: 100
+    min_valid: 0.5
+    max_valid: 2.2
+  clay:
+    target_units: "%"
+    sg_divide_factor: 10
+    min_valid: 0.0
+    max_valid: 100.0
+  sand:
+    target_units: "%"
+    sg_divide_factor: 10
+    min_valid: 0.0
+    max_valid: 100.0
+  silt:
+    target_units: "%"
+    sg_divide_factor: 10
+    min_valid: 0.0
+    max_valid: 100.0
+  nitrogen:
+    target_units: "g/kg"
+    sg_divide_factor: 1000
+    min_valid: 0.0
+    max_valid: 20.0
+  phh2o:
+    target_units: "pH"
+    sg_divide_factor: 10
+    min_valid: 3.0
+    max_valid: 10.0
+  soc:
+    target_units: "g/kg"
+    sg_divide_factor: 10
+    min_valid: 0.0
+    max_valid: 200.0
+
+weather:
+  start_date: "20150101"
+  end_date: "20241231"
+  nasa_power_base_url: "https://power.larc.nasa.gov/api/temporal/daily/point"

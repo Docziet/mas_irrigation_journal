@@ -1,0 +1,187 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      3.3619,
+      7.1475
+    ]
+  },
+  "generated_utc": "2026-12-22T08:34:55.745050+00:00",
+  "soilgrids_status": "ok",
+  "properties": {
+    "site": "Abeokuta_Ogun",
+    "latitude": 7.1475,
+    "longitude": 3.3619,
+    "layers": [
+      {
+        "name": "bdod",
+        "source": "SoilGrids_250m_v2",
+        "asset_id": "projects/soilgrids-isric/bdod_mean",
+        "band": "bdod_0-5cm_mean",
+        "target_units": "kg/dm3",
+        "native_depth": "0-5cm",
+        "depth_comparable_to_0_5cm": true,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 1.3672,
+          "area_median": 1.37,
+          "area_stddev": 0.0181,
+          "valid_pixel_count": 31,
+          "total_pixel_count": 199,
+          "valid_fraction": 0.1558,
+          "sampling_radius_m": 2000,
+          "fallback_used": false,
+          "representative_value": 1.3672,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "clay",
+        "source": "SoilGrids_250m_v2",
+        "asset_id": "projects/soilgrids-isric/clay_mean",
+        "band": "clay_0-5cm_mean",
+        "target_units": "%",
+        "native_depth": "0-5cm",
+        "depth_comparable_to_0_5cm": true,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 14.0337,
+          "area_median": 13.5,
+          "area_stddev": 0.9882,
+          "valid_pixel_count": 38,
+          "total_pixel_count": 199,
+          "valid_fraction": 0.191,
+          "sampling_radius_m": 2000,
+          "fallback_used": false,
+          "representative_value": 14.0337,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "sand",
+        "source": "SoilGrids_250m_v2",
+        "asset_id": "projects/soilgrids-isric/sand_mean",
+        "band": "sand_0-5cm_mean",
+        "target_units": "%",
+        "native_depth": "0-5cm",
+        "depth_comparable_to_0_5cm": true,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 69.8035,
+          "area_median": 70.4,
+          "area_stddev": 1.1913,
+          "valid_pixel_count": 38,
+          "total_pixel_count": 199,
+          "valid_fraction": 0.191,
+          "sampling_radius_m": 2000,
+          "fallback_used": false,
+          "representative_value": 69.8035,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "silt",
+        "source": "SoilGrids_250m_v2",
+        "asset_id": "projects/soilgrids-isric/silt_mean",
+        "band": "silt_0-5cm_mean",
+        "target_units": "%",
+        "native_depth": "0-5cm",
+        "depth_comparable_to_0_5cm": true,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 16.1595,
+          "area_median": 16.1,
+          "area_stddev": 0.5281,
+          "valid_pixel_count": 38,
+          "total_pixel_count": 199,
+          "valid_fraction": 0.191,
+          "sampling_radius_m": 2000,
+          "fallback_used": false,
+          "representative_value": 16.1595,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "nitrogen",
+        "source": "SoilGrids_250m_v2",
+        "asset_id": "projects/soilgrids-isric/nitrogen_mean",
+        "band": "nitrogen_0-5cm_mean",
+        "target_units": "g/kg",
+        "native_depth": "0-5cm",
+        "depth_comparable_to_0_5cm": true,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 2.3728,
+          "area_median": 2.374,
+          "area_stddev": 0.1684,
+          "valid_pixel_count": 38,
+          "total_pixel_count": 199,
+          "valid_fraction": 0.191,
+          "sampling_radius_m": 2000,
+          "fallback_used": false,
+          "representative_value": 2.3728,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "phh2o",
+        "source": "SoilGrids_250m_v2",
+        "asset_id": "projects/soilgrids-isric/phh2o_mean",
+        "band": "phh2o_0-5cm_mean",
+        "target_units": "pH",
+        "native_depth": "0-5cm",
+        "depth_comparable_to_0_5cm": true,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 6.0205,
+          "area_median": 6.0,
+          "area_stddev": 0.0575,
+          "valid_pixel_count": 38,
+          "total_pixel_count": 199,
+          "valid_fraction": 0.191,
+          "sampling_radius_m": 2000,
+          "fallback_used": false,
+          "representative_value": 6.0205,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      },
+      {
+        "name": "soc",
+        "source": "SoilGrids_250m_v2",
+        "asset_id": "projects/soilgrids-isric/soc_mean",
+        "band": "soc_0-5cm_mean",
+        "target_units": "g/kg",
+        "native_depth": "0-5cm",
+        "depth_comparable_to_0_5cm": true,
+        "documentation_discrepancy_flag": false,
+        "values": {
+          "point_value": null,
+          "area_mean": 29.6659,
+          "area_median": 29.0,
+          "area_stddev": 3.4893,
+          "valid_pixel_count": 32,
+          "total_pixel_count": 199,
+          "valid_fraction": 0.1608,
+          "sampling_radius_m": 2000,
+          "fallback_used": false,
+          "representative_value": 29.6659,
+          "representative_source": "area_mean"
+        },
+        "qc_status": "ok"
+      }
+    ]
+  }
+}
