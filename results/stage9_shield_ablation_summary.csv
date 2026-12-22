@@ -1,0 +1,10 @@
+dropout_rate,controller,mean_yield_t_ha,mean_irr_mm,mean_deep_perc_mm
+0.0,Safety_MAS,14.778,364.48,56.561
+0.0,Tuned_SMT_Stale,14.778,360.96,58.81
+0.0,Unconstrained_Stale,14.778,364.48,56.561
+0.25,Safety_MAS,14.778,364.12,56.696
+0.25,Tuned_SMT_Stale,14.777,362.88,61.2
+0.25,Unconstrained_Stale,14.778,367.24,60.31
+0.5,Safety_MAS,14.778,361.16,56.42
+0.5,Tuned_SMT_Stale,14.777,371.04,74.873
+0.5,Unconstrained_Stale,14.778,372.84,68.728

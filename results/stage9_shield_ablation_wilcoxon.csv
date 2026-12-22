@@ -1,0 +1,10 @@
+dropout_rate,metric,mas_mean,unconstrained_stale_mean,wilcoxon_p_raw,wilcoxon_p_holm
+0.0,yield_t_ha,14.778,14.778,1.0,1.0
+0.0,irrigation_mm,364.48,364.48,1.0,1.0
+0.0,aquacrop_deep_perc_mm,56.561,56.561,1.0,1.0
+0.25,yield_t_ha,14.778,14.778,0.928978,1.0
+0.25,irrigation_mm,364.12,367.24,0.009044,0.054266
+0.25,aquacrop_deep_perc_mm,56.696,60.31,9.1e-05,0.00064
+0.5,yield_t_ha,14.778,14.778,0.571015,1.0
+0.5,irrigation_mm,361.16,372.84,1.8e-05,0.000158
+0.5,aquacrop_deep_perc_mm,56.42,68.728,3.5e-05,0.000282
