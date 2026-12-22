@@ -1,0 +1,4 @@
+architecture,sync_mode,steps,total_ms,mean_step_ms
+SingleProcess_Dict,N/A,500,0.2,0.0004
+FourAgent_SQLite_WAL,OFF,500,205.32,0.4106
+FourAgent_SQLite_WAL,FULL,500,6397.446,12.7949

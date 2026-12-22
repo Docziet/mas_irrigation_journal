@@ -60,7 +60,6 @@ def estimate_eto_hargreaves(df: pd.DataFrame, lat_deg: float) -> np.ndarray:
     tmax = df["T2M_MAX"].to_numpy()
     tmean = 0.5 * (tmin + tmax)
     tr = np.maximum(tmax - tmin, 0.1)
-    # 0.408 converts MJ/m2/day to mm/day
     eto = 0.0023 * (tmean + 17.8) * np.sqrt(tr) * (0.408 * ra)
     return np.maximum(eto, 0.1)
 
@@ -138,7 +137,6 @@ def simulate_controller(
     rain = season_w["Precipitation"].to_numpy()
     eto = season_w["ReferenceET"].to_numpy()
 
-    # Lightweight soil-moisture proxy solely to drive controller decisions
     sm = 0.65
     depths = []
     violations = 0
@@ -155,7 +153,6 @@ def simulate_controller(
         fc_rain = float(rain[d])
         dropped = bool(rng.random() < dropout_rate)
 
-        # Proposed action per controller
         if controller == "Fixed_Interval":
             proposed = 10.0 if (d % 7 == 0) else 0.0
         elif controller == "Tuned_SMT":
@@ -176,12 +173,10 @@ def simulate_controller(
         applied = act_agent.execute(d)
         latencies.append(dec["latency_ms"])
 
-        # Count agronomic safety violations (applied when rain>=10mm or waterlogged)
         if applied > 0 and (fc_rain >= 10.0 or sm >= 0.85):
             violations += 1
 
         depths.append(applied)
-        # Update moisture proxy for next day's sensor reading
         sm = float(np.clip(sm + (rain[d] + applied - eto[d]) / 120.0, 0.15, 0.98))
 
     return depths, violations, float(np.mean(latencies))
@@ -199,18 +194,19 @@ def main():
     bb = Blackboard(ROOT / "data" / "processed" / "blackboard_bench.db")
     records = []
 
-    print("=" * 78)
-    print("STAGE 4: AQUACROP-OSPY MULTI-SITE & FAULT-INJECTION BENCHMARK")
-    print("=" * 78)
+    print("=" * 78, flush=True)
+    print("STAGE 4: AQUACROP-OSPY MULTI-SITE & FAULT-INJECTION BENCHMARK", flush=True)
+    print("=" * 78, flush=True)
 
     for site, coords in cfg["sites"].items():
         sand = float(soil_df.loc[site, "sand_representative"])
         clay = float(soil_df.loc[site, "clay_representative"])
         soil_type = map_soil_type(sand, clay)
         wdf = prepare_weather(site, coords["lat"])
-        print(f"\n[{site}] soil={soil_type} (sand={sand:.1f}%, clay={clay:.1f}%)")
+        print(f"\n[{site}] soil={soil_type} (sand={sand:.1f}%, clay={clay:.1f}%)", flush=True)
 
         for year in years:
+            print(f"  -> running {year}...", flush=True)
             season_w = wdf[(wdf["Date"] >= f"{year}-04-01") & (wdf["Date"] <= f"{year}-09-30")].copy()
             rf_yield, _ = run_aquacrop_season(wdf, year, soil_type, irr_depths=None)
 
@@ -223,7 +219,7 @@ def main():
                         depths, viol, lat_ms = simulate_controller(ctrl, season_w, dr, seed, bb)
                         y, irr = run_aquacrop_season(wdf, year, soil_type, irr_depths=depths)
 
-                    wue = (y * 1000.0) / irr if irr > 0 else np.nan  # kg/ha per mm irrigation
+                    wue = (y * 1000.0) / irr if irr > 0 else np.nan
                     yield_pres = (y / rf_yield * 100.0) if rf_yield > 0 else np.nan
 
                     records.append({
@@ -240,7 +236,9 @@ def main():
                         "mean_latency_ms": round(lat_ms, 4),
                     })
 
-        print(f"  completed {len(years) * len(dropouts) * len(controllers)} runs")
+        print(f"  completed {len(years) * len(dropouts) * len(controllers)} runs", flush=True)
+
+    bb.close()
 
     raw_df = pd.DataFrame(records)
     raw_df.to_csv(RES_DIR / "benchmark_raw_runs.csv", index=False)
@@ -259,7 +257,6 @@ def main():
     )
     summary.to_csv(RES_DIR / "benchmark_summary.csv", index=False)
 
-    # Paired Wilcoxon tests: Safety_MAS vs other controllers at each dropout rate
     stat_rows = []
     for dr in dropouts:
         sub = raw_df[raw_df["dropout_rate"] == dr]

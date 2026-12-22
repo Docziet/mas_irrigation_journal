@@ -5,6 +5,9 @@ Implements the shared-state Blackboard with explicit provenance and
 staleness tracking, plus the four specialist agents and deterministic
 agronomic safety shield.
 
+Uses WAL journal mode and synchronous=OFF for high-throughput
+simulation runs on Windows NTFS while preserving full SQLite persistence.
+
 Run a quick standalone self-test:
     python src/03_blackboard_mas.py
 """
@@ -23,11 +26,14 @@ class Blackboard:
         self.db_path = str(db_path)
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
+        self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self._init_db()
 
     def _init_db(self):
-        with sqlite3.connect(self.db_path) as conn:
-            conn.execute(
+        with self._lock:
+            self._conn.execute("PRAGMA journal_mode=WAL;")
+            self._conn.execute("PRAGMA synchronous=OFF;")
+            self._conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS blackboard (
                     namespace TEXT NOT NULL,
@@ -41,7 +47,7 @@ class Blackboard:
                 )
                 """
             )
-            conn.execute(
+            self._conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS audit_log (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -53,25 +59,24 @@ class Blackboard:
                 )
                 """
             )
-            conn.commit()
+            self._conn.commit()
 
     def write(self, namespace: str, key: str, value, source: str, sim_day: int, is_stale: bool = False):
         now_ns = time.perf_counter_ns()
         with self._lock:
-            with sqlite3.connect(self.db_path) as conn:
-                conn.execute(
-                    """
-                    INSERT OR REPLACE INTO blackboard
-                    (namespace, key, value_json, source, sim_day, is_stale, written_at_ns)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (namespace, key, json.dumps(value), source, int(sim_day), int(is_stale), now_ns),
-                )
-                conn.commit()
+            self._conn.execute(
+                """
+                INSERT OR REPLACE INTO blackboard
+                (namespace, key, value_json, source, sim_day, is_stale, written_at_ns)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (namespace, key, json.dumps(value), source, int(sim_day), int(is_stale), now_ns),
+            )
+            self._conn.commit()
 
     def read(self, namespace: str, key: str):
-        with sqlite3.connect(self.db_path) as conn:
-            row = conn.execute(
+        with self._lock:
+            row = self._conn.execute(
                 "SELECT value_json, source, sim_day, is_stale, written_at_ns "
                 "FROM blackboard WHERE namespace=? AND key=?",
                 (namespace, key),
@@ -88,20 +93,22 @@ class Blackboard:
 
     def log_event(self, sim_day: int, agent: str, event: str, payload: dict):
         with self._lock:
-            with sqlite3.connect(self.db_path) as conn:
-                conn.execute(
-                    "INSERT INTO audit_log (sim_day, agent, event, payload_json, logged_at_ns) "
-                    "VALUES (?, ?, ?, ?, ?)",
-                    (int(sim_day), agent, event, json.dumps(payload), time.perf_counter_ns()),
-                )
-                conn.commit()
+            self._conn.execute(
+                "INSERT INTO audit_log (sim_day, agent, event, payload_json, logged_at_ns) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (int(sim_day), agent, event, json.dumps(payload), time.perf_counter_ns()),
+            )
+            self._conn.commit()
 
     def reset(self):
         with self._lock:
-            with sqlite3.connect(self.db_path) as conn:
-                conn.execute("DELETE FROM blackboard")
-                conn.execute("DELETE FROM audit_log")
-                conn.commit()
+            self._conn.execute("DELETE FROM blackboard")
+            self._conn.execute("DELETE FROM audit_log")
+            self._conn.commit()
+
+    def close(self):
+        with self._lock:
+            self._conn.close()
 
 
 class SoilMonitoringAgent:
@@ -264,22 +271,19 @@ if __name__ == "__main__":
     act_agent = ActuatorControlAgent(bb)
 
     print("=== MAS Blackboard Self-Test ===")
-    # Day 1: Normal dry day
     soil_agent.perceive_and_publish(1, 0.35, is_dropped=False)
     weather_agent.perceive_and_publish(1, 0.0, is_dropped=False)
     print("Day 1 (dry, normal):      ", dec_agent.decide(1, 15.0), "applied=", act_agent.execute(1))
 
-    # Day 2: Heavy rain forecast -> shield must block
     soil_agent.perceive_and_publish(2, 0.50, is_dropped=False)
     weather_agent.perceive_and_publish(2, 18.5, is_dropped=False)
     print("Day 2 (heavy rain):       ", dec_agent.decide(2, 15.0), "applied=", act_agent.execute(2))
 
-    # Day 3: Sensor dropout -> stale flag + conservative cap
     soil_agent.perceive_and_publish(3, 0.30, is_dropped=True)
     weather_agent.perceive_and_publish(3, 0.0, is_dropped=True)
     print("Day 3 (network outage):   ", dec_agent.decide(3, 20.0), "applied=", act_agent.execute(3))
 
-    # Day 4: Waterlogging risk -> shield must block
     soil_agent.perceive_and_publish(4, 0.90, is_dropped=False)
     weather_agent.perceive_and_publish(4, 2.0, is_dropped=False)
     print("Day 4 (waterlogged):      ", dec_agent.decide(4, 10.0), "applied=", act_agent.execute(4))
+    bb.close()
